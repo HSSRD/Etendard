@@ -101,3 +101,10 @@ ou en local en cas de conflit : `pnpm install` pour `pnpm-lock.yaml`, `pnpm capt
 la version de la branche puis « Captures sans Docker »),
 récupère le résultat et refais les captures si la CI échoue sur `toHaveScreenshot`.
 Une version plus récente arrive dans une nouvelle PR : ferme l'ancienne et refais-y les captures.
+
+## PR « Expo SDK »
+
+Renovate ne propose jamais une dépendance que le SDK fixe exactement (`react`, `react-native`… : `renovate.json`).
+Quand un correctif d'`expo` change l'une de ces versions, sa PR « Expo SDK » échoue sur `scripts/dependances.test.ts` :
+lance `pnpm expo install --fix` dans sa branche et commite `package.json` et `pnpm-lock.yaml`.
+Comme pour Playwright, ce commit empêche Renovate de rebaser seul la branche.
