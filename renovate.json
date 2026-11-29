@@ -72,13 +72,19 @@
       "automerge": false
     },
     {
-      "description": "Version exacte du SDK Expo (bundledNativeModules.json d'expo) : toute autre version échoue à scripts/dependances.test.ts. Aucune PR, même de sécurité : la version suit celle d'`expo` (`pnpm expo install --fix`, AGENTS.md). `enabled: false` plutôt qu'`allowedVersions`, à relever à chaque SDK. Liste vérifiée par le même test.",
+      "description": "Version exacte du SDK Expo (bundledNativeModules.json d'expo) : toute autre version échoue à scripts/dependances.test.ts. Aucune PR, même de sécurité : la version suit celle d'`expo` (`pnpm expo install --fix`, message du test). `enabled: false` plutôt qu'`allowedVersions`, à relever à chaque SDK. Liste vérifiée par le même test.",
       "matchPackageNames": [
         "@react-native-masked-view/masked-view",
         "react",
         "react-dom",
         "react-native"
       ],
+      "enabled": false
+    },
+    {
+      "description": "@types/react suit la mineure de react, que le SDK fixe (règle précédente) : correctifs seulement, vérifié par scripts/dependances.test.ts.",
+      "matchPackageNames": ["@types/react"],
+      "matchUpdateTypes": ["minor", "major"],
       "enabled": false
     }
   ]

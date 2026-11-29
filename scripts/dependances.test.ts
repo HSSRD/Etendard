@@ -64,14 +64,27 @@ test('une version est exacte, sauf la plage que pose `expo install` pour le SDK'
     return !/^\d+\.\d+\.\d+$/.test(version);
   });
 
-  expect(offRule).toEqual([]);
+  // Renovate ne propose pas les versions exactes du SDK (renovate.json) : un correctif d'expo qui en change une échoue ici.
+  expect(
+    offRule,
+    "PR « Expo SDK » de Renovate : lance `pnpm expo install --fix` dans sa branche et commite package.json et pnpm-lock.yaml (Renovate ne la rebase plus seul ; s'il la recrée, recommence)",
+  ).toEqual([]);
+  // `expo install` aligne les types sur la mineure de React : plus récents, ils acceptent une API absente à l'exécution.
+  expect(minor(declared['@types/react'] ?? '')).toBe(minor(`~${sdk['react']}`));
 });
 
 test('Renovate ne propose aucune version d’une dépendance que le SDK fixe exactement', () => {
   const { packageRules } = JSON.parse(read('renovate.json'));
+  // Une règle restreinte par `matchUpdateTypes` (celle de `@types/react`) laisse passer des PR.
   const disabled: string[] = packageRules.flatMap(
-    (rule: { enabled?: boolean; matchPackageNames: string[] }) =>
-      rule.enabled === false ? rule.matchPackageNames : [],
+    (rule: {
+      enabled?: boolean;
+      matchUpdateTypes?: string[];
+      matchPackageNames: string[];
+    }) =>
+      rule.enabled === false && rule.matchUpdateTypes === undefined
+        ? rule.matchPackageNames
+        : [],
   );
   // Une version exacte du SDK n'a ni `~` ni `^` : toute autre version échoue au test précédent.
   const pinnedBySdk = Object.keys(declared).filter((name) =>
@@ -79,5 +92,8 @@ test('Renovate ne propose aucune version d’une dépendance que le SDK fixe exa
   );
 
   // Égalité : une plage `~` du SDK garde ses PR de correctif.
-  expect(disabled.toSorted()).toEqual(pinnedBySdk.toSorted());
+  expect(
+    disabled.toSorted(),
+    'Montée de SDK : aligne la liste de la règle `enabled: false` de renovate.json sur les versions exactes du SDK',
+  ).toEqual(pinnedBySdk.toSorted());
 });
