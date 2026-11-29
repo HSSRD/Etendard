@@ -67,10 +67,13 @@ test('une version est exacte, sauf la plage que pose `expo install` pour le SDK'
   // Renovate ne propose pas les versions exactes du SDK (renovate.json) : un correctif d'expo qui en change une échoue ici.
   expect(
     offRule,
-    "PR « Expo SDK » de Renovate : lance `pnpm expo install --fix` dans sa branche et commite package.json et pnpm-lock.yaml (Renovate ne la rebase plus seul ; s'il la recrée, recommence)",
+    "Hors SDK : version exacte (ADR 0013). Module du SDK dans la PR « Expo SDK » de Renovate : lance `pnpm expo install --fix` dans sa branche et commite package.json et pnpm-lock.yaml (Renovate ne la rebase plus seul ; s'il la recrée, recommence)",
   ).toEqual([]);
   // `expo install` aligne les types sur la mineure de React : plus récents, ils acceptent une API absente à l'exécution.
-  expect(minor(declared['@types/react'] ?? '')).toBe(minor(`~${sdk['react']}`));
+  expect(
+    minor(declared['@types/react'] ?? ''),
+    '`pnpm expo install @types/react`',
+  ).toBe(minor(`~${sdk['react']}`));
 });
 
 test('Renovate ne propose aucune version d’une dépendance que le SDK fixe exactement', () => {
