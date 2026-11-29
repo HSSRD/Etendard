@@ -67,11 +67,12 @@ test('une version est exacte, sauf la plage que pose `expo install` pour le SDK'
   expect(offRule).toEqual([]);
 });
 
-test('Renovate ne propose aucune version d’une dépendance que le SDK fixe exactement (#147)', () => {
+test('Renovate ne propose aucune version d’une dépendance que le SDK fixe exactement', () => {
   const { packageRules } = JSON.parse(read('renovate.json'));
-  const disabled: string[] = packageRules
-    .filter((rule: { enabled?: boolean }) => rule.enabled === false)
-    .flatMap((rule: { matchPackageNames: string[] }) => rule.matchPackageNames);
+  const disabled: string[] = packageRules.flatMap(
+    (rule: { enabled?: boolean; matchPackageNames: string[] }) =>
+      rule.enabled === false ? rule.matchPackageNames : [],
+  );
   // Une version exacte du SDK n'a ni `~` ni `^` : toute autre version échoue au test précédent.
   const pinnedBySdk = Object.keys(declared).filter((name) =>
     /^\d/.test(sdk[name] ?? ''),
