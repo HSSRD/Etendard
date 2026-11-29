@@ -10,6 +10,9 @@ const declared: Record<string, string> = {
   ...dependencies,
   ...devDependencies,
 };
+const sdk: Record<string, string> = JSON.parse(
+  read('node_modules/expo/bundledNativeModules.json'),
+);
 
 /** Noms de la première colonne des lignes du tableau qui suit le titre `heading`. */
 const documented = (doc: string, heading: string) => {
@@ -45,9 +48,6 @@ test('un module exclu de l’autolinking a sa ligne dans docs/dependances.md et 
 });
 
 test('une version est exacte, sauf la plage que pose `expo install` pour le SDK', () => {
-  const sdk: Record<string, string> = JSON.parse(
-    read('node_modules/expo/bundledNativeModules.json'),
-  );
   // Posés par `expo install` hors de bundledNativeModules.json : le SDK lui-même et l'outillage TypeScript.
   const fromExpoInstall = new Set(['expo', 'typescript', '@types/react']);
   // Plage du SDK : même opérateur et même version mineure (une mise à jour d'Expo peut relever le correctif
@@ -65,4 +65,18 @@ test('une version est exacte, sauf la plage que pose `expo install` pour le SDK'
   });
 
   expect(offRule).toEqual([]);
+});
+
+test('Renovate ne propose aucune version d’une dépendance que le SDK fixe exactement (#147)', () => {
+  const { packageRules } = JSON.parse(read('renovate.json'));
+  const disabled: string[] = packageRules
+    .filter((rule: { enabled?: boolean }) => rule.enabled === false)
+    .flatMap((rule: { matchPackageNames: string[] }) => rule.matchPackageNames);
+  // Une version exacte du SDK n'a ni `~` ni `^` : toute autre version échoue au test précédent.
+  const pinnedBySdk = Object.keys(declared).filter((name) =>
+    /^\d/.test(sdk[name] ?? ''),
+  );
+
+  // Égalité : une plage `~` du SDK garde ses PR de correctif.
+  expect(disabled.toSorted()).toEqual(pinnedBySdk.toSorted());
 });
