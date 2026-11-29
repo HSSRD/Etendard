@@ -10,6 +10,9 @@ const declared: Record<string, string> = {
   ...dependencies,
   ...devDependencies,
 };
+const sdk: Record<string, string> = JSON.parse(
+  read('node_modules/expo/bundledNativeModules.json'),
+);
 
 /** Noms de la première colonne des lignes du tableau qui suit le titre `heading`. */
 const documented = (doc: string, heading: string) => {
@@ -45,9 +48,6 @@ test('un module exclu de l’autolinking a sa ligne dans docs/dependances.md et 
 });
 
 test('une version est exacte, sauf la plage que pose `expo install` pour le SDK', () => {
-  const sdk: Record<string, string> = JSON.parse(
-    read('node_modules/expo/bundledNativeModules.json'),
-  );
   // Posés par `expo install` hors de bundledNativeModules.json : le SDK lui-même et l'outillage TypeScript.
   const fromExpoInstall = new Set(['expo', 'typescript', '@types/react']);
   // Plage du SDK : même opérateur et même version mineure (une mise à jour d'Expo peut relever le correctif
@@ -64,5 +64,39 @@ test('une version est exacte, sauf la plage que pose `expo install` pour le SDK'
     return !/^\d+\.\d+\.\d+$/.test(version);
   });
 
-  expect(offRule).toEqual([]);
+  // Renovate ne propose pas les versions exactes du SDK (renovate.json) : un correctif d'expo qui en change une échoue ici.
+  expect(
+    offRule,
+    "Hors SDK : version exacte (ADR 0013). Module du SDK dans la PR « Expo SDK » de Renovate : lance `pnpm expo install --fix` dans sa branche et commite package.json et pnpm-lock.yaml (Renovate ne la rebase plus seul ; s'il la recrée, recommence)",
+  ).toEqual([]);
+  // `expo install` aligne les types sur la mineure de React : plus récents, ils acceptent une API absente à l'exécution.
+  expect(
+    minor(declared['@types/react'] ?? ''),
+    '`pnpm expo install @types/react`',
+  ).toBe(minor(`~${sdk['react']}`));
+});
+
+test('Renovate ne propose aucune version d’une dépendance que le SDK fixe exactement', () => {
+  const { packageRules } = JSON.parse(read('renovate.json'));
+  // Une règle restreinte par `matchUpdateTypes` (celle de `@types/react`) laisse passer des PR.
+  const disabled: string[] = packageRules.flatMap(
+    (rule: {
+      enabled?: boolean;
+      matchUpdateTypes?: string[];
+      matchPackageNames: string[];
+    }) =>
+      rule.enabled === false && rule.matchUpdateTypes === undefined
+        ? rule.matchPackageNames
+        : [],
+  );
+  // Une version exacte du SDK n'a ni `~` ni `^` : toute autre version échoue au test précédent.
+  const pinnedBySdk = Object.keys(declared).filter((name) =>
+    /^\d/.test(sdk[name] ?? ''),
+  );
+
+  // Égalité : une plage `~` du SDK garde ses PR de correctif.
+  expect(
+    disabled.toSorted(),
+    'Montée de SDK : aligne la liste de la règle `enabled: false` de renovate.json sur les versions exactes du SDK',
+  ).toEqual(pinnedBySdk.toSorted());
 });
