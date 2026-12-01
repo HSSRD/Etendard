@@ -20,7 +20,7 @@
       "expo-status-bar"
     ]
   },
-  "packageManager": "pnpm@12.23.0",
+  "packageManager": "pnpm@12.24.0",
   "engines": {
     "node": ">=26 <27"
   },
@@ -65,11 +65,11 @@
     "@types/node": "26.6.11",
     "@types/react": "~19.3.0",
     "dependency-cruiser": "18.9.0",
-    "eslint": "10.15.0",
+    "eslint": "10.16.0",
     "eslint-plugin-react-hooks": "7.1.1",
     "globals": "17.14.0",
     "html-validate": "11.23.0",
-    "knip": "6.48.0",
+    "knip": "6.49.0",
     "prettier": "3.10.1",
     "typescript": "~6.0.3",
     "typescript-eslint": "8.74.0",
