@@ -20,7 +20,7 @@
       "expo-status-bar"
     ]
   },
-  "packageManager": "pnpm@12.25.1",
+  "packageManager": "pnpm@12.26.0",
   "engines": {
     "node": ">=26 <27"
   },
@@ -67,9 +67,9 @@
     "dependency-cruiser": "18.9.0",
     "eslint": "10.16.0",
     "eslint-plugin-react-hooks": "7.1.1",
-    "globals": "17.14.0",
+    "globals": "17.15.0",
     "html-validate": "11.24.0",
-    "knip": "6.49.0",
+    "knip": "6.50.0",
     "prettier": "3.10.1",
     "typescript": "~6.0.3",
     "typescript-eslint": "8.74.0",
