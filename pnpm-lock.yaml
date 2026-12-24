@@ -262,8 +262,8 @@ importers:
         specifier: 17.15.0
         version: 17.15.0
       html-validate:
-        specifier: 11.29.0
-        version: 11.29.0(vitest@5.1.2(@types/node@26.6.12)(vite@8.3.5(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1)))
+        specifier: 11.30.0
+        version: 11.30.0(vitest@5.1.2(@types/node@26.6.12)(vite@8.3.5(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1)))
       knip:
         specifier: 6.57.0
         version: 6.57.0
@@ -2595,8 +2595,8 @@ packages:
     resolution: {integrity: sha512-puUZAUKT5m8Zzvs72XWy3HtvVbTWljRE66cP60bxJzAqf2DgICo7lYTY2IHUmLnNpjYvw5bvmoHvPc0QO2a62w==}
     engines: {node: ^16.14.0 || >=18.0.0}
 
-  html-validate@11.29.0:
-    resolution: {integrity: sha512-5rSDIABzf72W8MmfMdZJy/B4PjVFJHESH7IzrWc42tHbo9P7VibNXHDH7i1cWlAXkepHG8hLIx0Qn4NPcU5eEQ==}
+  html-validate@11.30.0:
+    resolution: {integrity: sha512-tlzzEV32nrWk5r6jPgVLKi2+1U+PRzxicQi8SDf3JvIh5I5kZ7UgxlV3oCvTLhj7QcMPyp1pBfTfdOkAkbcopQ==}
     engines: {node: ^22.22.0 || >= 24.8.0}
     hasBin: true
     peerDependencies:
@@ -6466,7 +6466,7 @@ snapshots:
     dependencies:
       lru-cache: 10.4.3
 
-  html-validate@11.29.0(vitest@5.1.2(@types/node@26.6.12)(vite@8.3.5(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))):
+  html-validate@11.30.0(vitest@5.1.2(@types/node@26.6.12)(vite@8.3.5(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))):
     dependencies:
       '@html-validate/stylish': 6.2.0
       '@sidvind/better-ajv-errors': 7.0.0(ajv@8.20.0)
